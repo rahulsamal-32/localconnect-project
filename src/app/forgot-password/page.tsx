@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -17,10 +18,12 @@ export default function ForgotPasswordPage() {
     setMessage("");
     setError("");
 
+    const redirectUrl = `${window.location.origin}/reset-password`;
+
     const { error } = await supabase.auth.resetPasswordForEmail(
       email.trim(),
       {
-        redirectTo: `${window.location.origin}/reset-password`,
+        redirectTo: redirectUrl,
       }
     );
 
@@ -38,7 +41,6 @@ export default function ForgotPasswordPage() {
   return (
     <main className="min-h-screen bg-[#F7F5EC] flex items-center justify-center px-5 py-10">
       <div className="w-full max-w-md bg-white rounded-3xl shadow-sm border border-[#E3E9DF] p-8">
-
         <Link
           href="/login"
           className="text-sm font-semibold text-[#176B5B] hover:underline"
@@ -62,7 +64,6 @@ export default function ForgotPasswordPage() {
         </div>
 
         <form onSubmit={handleSubmit} className="mt-8">
-
           <label className="block text-sm font-semibold text-[#263B35] mb-2">
             Email Address
           </label>
@@ -95,7 +96,6 @@ export default function ForgotPasswordPage() {
           >
             {loading ? "Sending..." : "Send Reset Link"}
           </button>
-
         </form>
 
         <p className="text-center text-sm text-[#64756D] mt-7">
@@ -107,7 +107,6 @@ export default function ForgotPasswordPage() {
             Login
           </Link>
         </p>
-
       </div>
     </main>
   );

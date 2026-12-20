@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, Suspense } from "react";
@@ -33,7 +34,7 @@ function SignupForm() {
       email,
       password,
       options: {
-        emailRedirectTo: "http://localhost:3000",
+        emailRedirectTo: `${window.location.origin}/`,
         data: {
           name: name.trim(),
           role,
@@ -56,7 +57,6 @@ function SignupForm() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#F7F5EC] px-5 py-12">
       <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-xl">
-
         <Link href="/" className="text-2xl font-extrabold text-[#176B5B]">
           LocalConnect
         </Link>
@@ -70,7 +70,6 @@ function SignupForm() {
         </p>
 
         <form onSubmit={handleSignup} className="mt-8 space-y-5">
-
           <div>
             <label className="mb-2 block text-sm font-semibold">
               Full Name
@@ -159,7 +158,6 @@ function SignupForm() {
               {message}
             </p>
           )}
-
         </form>
 
         <p className="mt-6 text-center text-sm text-gray-600">
@@ -178,7 +176,6 @@ function SignupForm() {
         >
           ← Back to Home
         </Link>
-
       </div>
     </main>
   );

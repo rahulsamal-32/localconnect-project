@@ -14,8 +14,24 @@ export default function ResetPasswordPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    let mounted = true;
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!mounted) return;
+
+      if (event === "PASSWORD_RECOVERY") {
+        setSessionAvailable(!!session);
+        setError("");
+        setChecking(false);
+      }
+    });
+
     async function checkSession() {
       const { data, error } = await supabase.auth.getSession();
+
+      if (!mounted) return;
 
       if (error) {
         setError(error.message);
@@ -27,15 +43,10 @@ export default function ResetPasswordPage() {
 
     checkSession();
 
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "PASSWORD_RECOVERY") {
-        setSessionAvailable(!!session);
-      }
-    });
-
-    return () => subscription.unsubscribe();
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
   }, []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -55,7 +66,7 @@ export default function ResetPasswordPage() {
     setLoading(true);
 
     const { error } = await supabase.auth.updateUser({
-      password: password,
+      password,
     });
 
     if (error) {
@@ -83,7 +94,6 @@ export default function ResetPasswordPage() {
   return (
     <main className="min-h-screen bg-[#F7F5EC] flex items-center justify-center px-5 py-10">
       <div className="w-full max-w-md bg-white rounded-3xl shadow-sm border border-[#E3E9DF] p-8">
-
         <div className="w-14 h-14 rounded-2xl bg-[#C9E8D8] flex items-center justify-center text-2xl">
           🔐
         </div>
@@ -132,7 +142,6 @@ export default function ResetPasswordPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="mt-8">
-
                 <label className="block text-sm font-semibold text-[#263B35] mb-2">
                   New Password
                 </label>
@@ -174,7 +183,6 @@ export default function ResetPasswordPage() {
                 >
                   {loading ? "Updating..." : "Update Password"}
                 </button>
-
               </form>
             )}
           </>
